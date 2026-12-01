@@ -51,6 +51,7 @@ class CatalogController extends Controller
                 'thumbnail_url' => '/storage/'.$template->thumbnail_path,
                 'pages_count' => count($template->manifest_data['pages'] ?? []),
                 'price' => $template->price,
+                'benefits' => $template->benefits ?? [],
             ]);
 
         return Inertia::render('catalog/index', [

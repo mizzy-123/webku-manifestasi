@@ -452,12 +452,17 @@ test('the sushi kita news pages export as a wordpress loop', function () {
         ->toContain('new WP_Query')
         ->toContain('get_permalink()')
         ->toContain("'post_type' => 'webku_restaurant'")
+        ->toContain("home_url( '/menu/' )")
+        ->not->toContain("'post_type' => 'webku_menu_item'")
+        ->not->toContain('Gerai Baru Resmi Dibuka di Bandung')
+        ->not->toContain('Denpasar, Bali');
+
+    expect($theme->getFromName('sushi-kita/page-menu.php'))
         ->toContain("'post_type' => 'webku_menu_item'")
         ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
         ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
-        ->not->toContain('Gerai Baru Resmi Dibuka di Bandung')
-        ->not->toContain('Denpasar, Bali')
-        ->not->toContain('Chirashi Don');
+        ->not->toContain('Chirashi Don')
+        ->not->toContain('data-wp-collection');
 
     expect($archive)->toContain('the_posts_pagination')
         ->toContain('name="q"')
@@ -475,10 +480,66 @@ test('the sushi kita news pages export as a wordpress loop', function () {
     $theme->extractTo($directory);
     $theme->close();
 
-    foreach (['front-page.php', 'home.php', 'single.php', 'functions.php'] as $file) {
+    foreach (['front-page.php', 'page-menu.php', 'home.php', 'single.php', 'functions.php'] as $file) {
         $output = [];
         $code = 0;
         exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/sushi-kita/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
+});
+
+test('the rimba jelajah adventure pages export as a wordpress loop and collection', function () {
+    $source = resource_path('upload-templates/rimba-jelajah');
+    $zipPath = tempnam(sys_get_temp_dir(), 'rimba-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Rimba Jelajah');
+    $theme = ($this->open)($export);
+    $single = $theme->getFromName('rimba-jelajah/single.php');
+    $archive = $theme->getFromName('rimba-jelajah/home.php');
+    $functions = $theme->getFromName('rimba-jelajah/functions.php');
+
+    expect($theme->getFromName('rimba-jelajah/front-page.php'))
+        ->toContain('new WP_Query')
+        ->toContain('get_permalink()')
+        ->toContain("'post_type' => 'webku_activity'")
+        ->not->toContain('7 Prinsip Leave No Trace Saat Menjelajah Hutan Hujan Nusantara');
+
+    expect($archive)->toContain('the_posts_pagination')
+        ->toContain('name="q"')
+        ->and($single)->toContain("apply_filters( 'the_content', get_the_content() )")
+        ->and($functions)->toContain('persiapan-mendaki-rinjani')
+        ->toContain('register_post_type')
+        ->toContain('webku_seed_collections')
+        ->not->toContain('page-persiapan-mendaki-rinjani');
+
+    $directory = sys_get_temp_dir().'/rimba-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'home.php', 'single.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/rimba-jelajah/{$file}").' 2>&1', $output, $code);
 
         expect($code)->toBe(0, implode("\n", $output));
     }
@@ -502,6 +563,313 @@ test('exported php files are syntactically valid', function () {
 
     $zip->close();
     unlink($zipPath);
+});
+
+test('the savorelle menu page exports as a wordpress collection', function () {
+    $source = resource_path('upload-templates/savorelle-hidangan');
+    $zipPath = tempnam(sys_get_temp_dir(), 'savorelle-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Savorelle');
+    $theme = ($this->open)($export);
+    $menu = $theme->getFromName('savorelle/page-menu.php');
+    $home = $theme->getFromName('savorelle/front-page.php');
+    $functions = $theme->getFromName('savorelle/functions.php');
+
+    expect($menu)->toContain("'post_type' => 'webku_menu_item'")
+        ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
+        ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
+        ->toContain("home_url( '/' )")
+        ->not->toContain('Penne Keju')
+        ->not->toContain('data-wp-collection');
+
+    expect($home)->toContain("home_url( '/menu/' )")
+        ->not->toContain("'post_type' => 'webku_menu_item'");
+
+    expect($functions)->toContain('register_post_type')
+        ->toContain('register_taxonomy')
+        ->toContain('webku_seed_collections')
+        ->toContain('Gnocchi Krim Jamur')
+        ->toContain('Penne Keju')
+        ->toContain('Kategori Menu');
+
+    $directory = sys_get_temp_dir().'/savorelle-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'page-menu.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/savorelle/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
+});
+
+test('the dapur nusa menu page exports as a wordpress collection', function () {
+    $source = resource_path('upload-templates/dapur-nusa');
+    $zipPath = tempnam(sys_get_temp_dir(), 'dapur-nusa-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Dapur Nusa');
+    $theme = ($this->open)($export);
+    $menu = $theme->getFromName('dapur-nusa/page-menu.php');
+    $home = $theme->getFromName('dapur-nusa/front-page.php');
+    $functions = $theme->getFromName('dapur-nusa/functions.php');
+
+    expect($menu)->toContain("'post_type' => 'webku_menu_item'")
+        ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
+        ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
+        ->toContain("home_url( '/' )")
+        ->toContain('data-add-cart')
+        ->toContain('id="cart-drawer"')
+        ->not->toContain('Soto Ayam Lamongan')
+        ->not->toContain('data-wp-collection');
+
+    expect($home)->toContain("home_url( '/menu/' )")
+        ->toContain('id="cart-drawer"')
+        ->not->toContain("'post_type' => 'webku_menu_item'");
+
+    expect($functions)->toContain('register_post_type')
+        ->toContain('register_taxonomy')
+        ->toContain('webku_seed_collections')
+        ->toContain('Ayam Geprek Sambal Bawang')
+        ->toContain('Nasi Goreng Kampung')
+        ->toContain('Kategori Menu');
+
+    $directory = sys_get_temp_dir().'/dapur-nusa-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'page-menu.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/dapur-nusa/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
+});
+
+test('the rasa loka menu page exports as a wordpress collection', function () {
+    $source = resource_path('upload-templates/rasa-loka');
+    $zipPath = tempnam(sys_get_temp_dir(), 'rasa-loka-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Rasa Loka');
+    $theme = ($this->open)($export);
+    $menu = $theme->getFromName('rasa-loka/page-menu.php');
+    $home = $theme->getFromName('rasa-loka/front-page.php');
+    $functions = $theme->getFromName('rasa-loka/functions.php');
+
+    expect($menu)->toContain("'post_type' => 'webku_menu_item'")
+        ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
+        ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
+        ->toContain("home_url( '/' )")
+        ->toContain('data-add-cart')
+        ->toContain('id="cart-drawer"')
+        ->not->toContain('Gado-Gado Betawi Spesial')
+        ->not->toContain('data-wp-collection');
+
+    expect($home)->toContain("home_url( '/menu/' )")
+        ->toContain('id="cart-drawer"')
+        ->not->toContain("'post_type' => 'webku_menu_item'");
+
+    expect($functions)->toContain('register_post_type')
+        ->toContain('register_taxonomy')
+        ->toContain('webku_seed_collections')
+        ->toContain('Gado-Gado Betawi Spesial')
+        ->toContain('Sate Ayam Madura')
+        ->toContain('Kategori Menu');
+
+    $directory = sys_get_temp_dir().'/rasa-loka-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'page-menu.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/rasa-loka/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
+});
+
+test('the lahap sehat menu page exports as a wordpress collection', function () {
+    $source = resource_path('upload-templates/lahap-sehat');
+    $zipPath = tempnam(sys_get_temp_dir(), 'lahap-sehat-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Lahap Sehat');
+    $theme = ($this->open)($export);
+    $menu = $theme->getFromName('lahap-sehat/page-menu.php');
+    $home = $theme->getFromName('lahap-sehat/front-page.php');
+    $functions = $theme->getFromName('lahap-sehat/functions.php');
+
+    expect($menu)->toContain("'post_type' => 'webku_menu_item'")
+        ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
+        ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
+        ->toContain("home_url( '/' )")
+        ->toContain('data-add-cart')
+        ->toContain('id="cart-drawer"')
+        ->not->toContain('Gado-Gado Jakarta')
+        ->not->toContain('data-wp-collection');
+
+    expect($home)->toContain("home_url( '/menu/' )")
+        ->toContain('id="cart-drawer"')
+        ->not->toContain("'post_type' => 'webku_menu_item'");
+
+    expect($functions)->toContain('register_post_type')
+        ->toContain('register_taxonomy')
+        ->toContain('webku_seed_collections')
+        ->toContain('Gado-Gado Jakarta')
+        ->toContain('Nasi Pecel Madiun')
+        ->toContain('Kategori Menu');
+
+    $directory = sys_get_temp_dir().'/lahap-sehat-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'page-menu.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/lahap-sehat/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
+});
+
+test('the kisah rasa menu page exports as a wordpress collection', function () {
+    $source = resource_path('upload-templates/kisah-rasa');
+    $zipPath = tempnam(sys_get_temp_dir(), 'kisah-rasa-');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        if (! $file->isFile()) {
+            continue;
+        }
+
+        $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($source))), '/');
+        $zip->addFile($file->getPathname(), $relative);
+    }
+
+    $zip->close();
+
+    $template = app(TemplateArchiveService::class)->storeFromPath($zipPath, Category::factory()->create());
+    $export = app(WordPressThemeExporterService::class)->export($template, null, 'Kisah Rasa');
+    $theme = ($this->open)($export);
+    $menu = $theme->getFromName('kisah-rasa/page-menu.php');
+    $home = $theme->getFromName('kisah-rasa/front-page.php');
+    $functions = $theme->getFromName('kisah-rasa/functions.php');
+
+    expect($menu)->toContain("'post_type' => 'webku_menu_item'")
+        ->toContain("get_post_meta( get_the_ID(), '_webku_price', true )")
+        ->toContain("get_terms( array( 'taxonomy' => 'webku_menu_item_cat'")
+        ->toContain("home_url( '/' )")
+        ->toContain('data-add-cart')
+        ->toContain('id="cart-drawer"')
+        ->not->toContain('Gado-Gado Siram')
+        ->not->toContain('data-wp-collection');
+
+    expect($home)->toContain("home_url( '/menu/' )")
+        ->toContain('id="cart-drawer"')
+        ->not->toContain("'post_type' => 'webku_menu_item'");
+
+    expect($functions)->toContain('register_post_type')
+        ->toContain('register_taxonomy')
+        ->toContain('webku_seed_collections')
+        ->toContain('Sate Ayam Madura')
+        ->toContain('Ayam Bakar Taliwang')
+        ->toContain('Kategori Menu');
+
+    $directory = sys_get_temp_dir().'/kisah-rasa-theme-'.uniqid();
+    $theme->extractTo($directory);
+    $theme->close();
+
+    foreach (['front-page.php', 'page-menu.php', 'functions.php'] as $file) {
+        $output = [];
+        $code = 0;
+        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg("{$directory}/kisah-rasa/{$file}").' 2>&1', $output, $code);
+
+        expect($code)->toBe(0, implode("\n", $output));
+    }
+
+    unlink($zipPath);
+    unlink($export);
 });
 
 test('admins can paste a preview url to download the theme', function () {

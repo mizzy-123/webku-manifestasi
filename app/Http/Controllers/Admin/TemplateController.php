@@ -68,6 +68,7 @@ class TemplateController extends Controller
                 'pages_count' => count($template->manifest_data['pages'] ?? []),
                 'colors_count' => count($template->manifest_data['colors'] ?? []),
                 'price' => $template->price,
+                'benefits' => $template->benefits ?? [],
                 'is_active' => $template->is_active,
             ]);
 
@@ -118,16 +119,17 @@ class TemplateController extends Controller
     }
 
     /**
-     * Change the category and reference price of an existing template.
+     * Change the category, reference price and buyer benefits of an existing template.
      */
     public function updateDetails(UpdateTemplateDetailsRequest $request, Template $template): RedirectResponse
     {
         $template->update([
             'category_id' => $request->integer('category_id'),
             'price' => $request->input('price'),
+            'benefits' => $request->benefitItems(),
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Kategori dan harga template berhasil disimpan.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Kategori, harga, dan benefit template berhasil disimpan.']);
 
         return back();
     }

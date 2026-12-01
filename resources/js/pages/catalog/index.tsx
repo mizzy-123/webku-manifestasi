@@ -1,14 +1,18 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
+    Check,
     MessageCircle,
     MousePointerClick,
     Search,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
+import { createPreview, recordOrderClick } from '@/lib/preview-api';
 import { cn } from '@/lib/utils';
 import { dashboard, home } from '@/routes';
 import editor from '@/routes/editor';
@@ -23,6 +27,7 @@ type TemplateItem = {
     thumbnail_url: string;
     pages_count: number;
     price: string | null;
+    benefits: string[];
 };
 
 type Category = {
@@ -80,9 +85,45 @@ export default function CatalogIndex({
 }: Props) {
     const { auth, name } = usePage().props;
     const [search, setSearch] = useState(filters.search);
+    const [orderingSlug, setOrderingSlug] = useState<string | null>(null);
     const latestFilters = useRef(filters);
 
     latestFilters.current = filters;
+
+    const handleOrder = async (templateSlug: string) => {
+        setOrderingSlug(templateSlug);
+        const tab = window.open('', '_blank');
+
+        try {
+            const preview = await createPreview(
+                templateSlug,
+                {
+                    colors: {},
+                    global: { texts: {}, images: {}, links: {} },
+                    pages: {},
+                },
+                null,
+            );
+            const { whatsapp_url: whatsappUrl } = await recordOrderClick(
+                preview.unique_code,
+            );
+
+            if (tab) {
+                tab.location.href = whatsappUrl;
+            } else {
+                window.location.href = whatsappUrl;
+            }
+        } catch (error) {
+            tab?.close();
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Gagal membuka WhatsApp.',
+            );
+        } finally {
+            setOrderingSlug(null);
+        }
+    };
 
     const applyFilters = (next: Partial<Filters>) => {
         const merged = { ...latestFilters.current, ...next };
@@ -278,13 +319,55 @@ export default function CatalogIndex({
                                                 )}
                                             </p>
                                         )}
-                                        <Link
-                                            href={editor.show(template.slug)}
-                                            className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
-                                        >
-                                            Live Preview & Edit Sekarang
-                                            <ArrowRight className="size-4" />
-                                        </Link>
+                                        {template.benefits.length > 0 && (
+                                            <div className="flex flex-col gap-2 rounded-lg bg-secondary/60 p-3">
+                                                <p className="text-sm font-medium">
+                                                    Yang kamu dapatkan:
+                                                </p>
+                                                <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
+                                                    {template.benefits.map(
+                                                        (benefit) => (
+                                                            <li
+                                                                key={benefit}
+                                                                className="flex items-start gap-2"
+                                                            >
+                                                                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                                                                <span>
+                                                                    {benefit}
+                                                                </span>
+                                                            </li>
+                                                        ),
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        )}
+                                        <div className="mt-auto flex flex-col gap-2">
+                                            <Link
+                                                href={editor.show(
+                                                    template.slug,
+                                                )}
+                                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+                                            >
+                                                Live Preview & Edit Sekarang
+                                                <ArrowRight className="size-4" />
+                                            </Link>
+                                            <button
+                                                type="button"
+                                                disabled={orderingSlug !== null}
+                                                onClick={() =>
+                                                    handleOrder(template.slug)
+                                                }
+                                                className="inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition hover:bg-accent disabled:pointer-events-none disabled:opacity-50"
+                                            >
+                                                {orderingSlug ===
+                                                template.slug ? (
+                                                    <Spinner className="size-4" />
+                                                ) : (
+                                                    <MessageCircle className="size-4" />
+                                                )}
+                                                Pesan Sekarang
+                                            </button>
+                                        </div>
                                     </div>
                                 </article>
                             ))}

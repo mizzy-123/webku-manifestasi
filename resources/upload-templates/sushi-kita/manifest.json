@@ -1,9 +1,10 @@
 {
     "name": "Sushi Kita - Restoran Sushi & Jepang",
     "type": "multi-page",
-    "description": "Situs restoran sushi bernuansa gelap dengan aksen hijau zaitun dan oranye. Memuat karosel hidangan, daftar gerai, menu bertab, peta lokasi, nilai dapur, peluang waralaba, FAQ, serta halaman Berita yang menjadi pos WordPress.",
+    "description": "Situs restoran sushi bernuansa gelap dengan aksen hijau zaitun dan oranye. Beranda memuat karosel, gerai, dan cuplikan menu. Halaman Menu menampilkan seluruh hidangan yang bisa ditambah, diubah, dan dihapus dari panel WordPress. Halaman Berita menjadi pos WordPress.",
     "pages": [
         { "slug": "home", "title": "Beranda", "file": "index.html" },
+        { "slug": "menu", "title": "Menu Kami", "file": "menu.html" },
         { "slug": "berita", "title": "Berita", "file": "berita.html" },
         { "slug": "aburi-mentai-hadir", "title": "Aburi Mentai Roll Kini Hadir di Semua Gerai", "file": "berita-aburi-mentai.html" },
         { "slug": "gerai-baru-bandung", "title": "Gerai Baru Resmi Dibuka di Bandung", "file": "berita-gerai-bandung.html" },

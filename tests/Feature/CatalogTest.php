@@ -18,6 +18,20 @@ test('catalog only lists active templates', function () {
             ->where('filters', ['category' => '', 'type' => '', 'search' => '']));
 });
 
+test('catalog exposes the benefits included with each template', function () {
+    Template::factory()->create(['benefits' => null]);
+    $template = Template::factory()->create([
+        'price' => 1200000,
+        'benefits' => ['Server hosting 1 tahun', 'Nama domain .com'],
+    ]);
+
+    $this->get(route('home'))
+        ->assertInertia(fn ($page) => $page
+            ->where('templates.0.id', $template->id)
+            ->where('templates.0.benefits', ['Server hosting 1 tahun', 'Nama domain .com'])
+            ->where('templates.1.benefits', []));
+});
+
 test('catalog filters by category slug', function () {
     $landing = Category::factory()->create(['slug' => 'landing-page']);
     $profile = Category::factory()->create(['slug' => 'company-profile']);

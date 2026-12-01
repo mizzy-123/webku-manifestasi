@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  *     colors?: list<array{variable: string, label: string, default: string}>
  * } $manifest_data
  * @property string|null $price
+ * @property list<string>|null $benefits
  * @property bool $is_active
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -43,6 +44,7 @@ use Illuminate\Support\Carbon;
     'storage_path',
     'manifest_data',
     'price',
+    'benefits',
     'is_active',
 ])]
 class Template extends Model
@@ -65,6 +67,7 @@ class Template extends Model
             'manifest_data' => 'array',
             'is_active' => 'boolean',
             'price' => 'decimal:2',
+            'benefits' => 'array',
         ];
     }
 

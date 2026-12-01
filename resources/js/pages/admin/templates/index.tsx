@@ -45,6 +45,7 @@ type TemplateItem = {
     pages_count: number;
     colors_count: number;
     price: string | null;
+    benefits: string[];
     is_active: boolean;
 };
 
@@ -386,7 +387,7 @@ export default function TemplatesIndex({
                                         )}
                                     </Form>
                                     <Form
-                                        key={`${template.id}-${template.category_id}-${template.price ?? ''}`}
+                                        key={`${template.id}-${template.category_id}-${template.price ?? ''}-${template.benefits.join('|')}`}
                                         {...updateDetails.form(template.id)}
                                         options={{ preserveScroll: true }}
                                         className="grid gap-2"
@@ -442,6 +443,31 @@ export default function TemplatesIndex({
                                                     />
                                                     <InputError
                                                         message={errors.price}
+                                                    />
+                                                </div>
+                                                <div className="grid gap-2">
+                                                    <Label
+                                                        htmlFor={`benefits-${template.id}`}
+                                                    >
+                                                        Benefit yang didapat
+                                                        (satu per baris)
+                                                    </Label>
+                                                    <textarea
+                                                        id={`benefits-${template.id}`}
+                                                        name="benefits"
+                                                        rows={4}
+                                                        defaultValue={template.benefits.join(
+                                                            '\n',
+                                                        )}
+                                                        placeholder={
+                                                            'Server hosting 1 tahun\nNama domain .com\nSSL gratis'
+                                                        }
+                                                        className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.benefits
+                                                        }
                                                     />
                                                 </div>
                                                 <Button

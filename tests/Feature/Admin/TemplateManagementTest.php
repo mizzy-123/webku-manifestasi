@@ -182,6 +182,41 @@ test('clearing the price removes it', function () {
     expect($template->refresh()->price)->toBeNull();
 });
 
+test('admin can save benefits one per line and clear them', function () {
+    $template = Template::factory()->create();
+
+    $this->put(route('admin.templates.details', $template), [
+        'category_id' => $template->category_id,
+        'price' => 1200000,
+        'benefits' => "Server hosting 1 tahun\r\n\n  Nama domain .com  \r\nServer hosting 1 tahun\r\nSSL gratis",
+    ])->assertRedirect();
+
+    expect($template->refresh()->benefits)->toBe([
+        'Server hosting 1 tahun',
+        'Nama domain .com',
+        'SSL gratis',
+    ]);
+
+    $this->put(route('admin.templates.details', $template), [
+        'category_id' => $template->category_id,
+        'price' => 1200000,
+        'benefits' => "   \n",
+    ])->assertRedirect();
+
+    expect($template->refresh()->benefits)->toBeNull();
+});
+
+test('benefit text longer than the limit is rejected', function () {
+    $template = Template::factory()->create();
+
+    $this->put(route('admin.templates.details', $template), [
+        'category_id' => $template->category_id,
+        'benefits' => str_repeat('a', 2001),
+    ])->assertSessionHasErrors('benefits');
+
+    expect($template->refresh()->benefits)->toBeNull();
+});
+
 test('template details reject an unknown category', function () {
     $template = Template::factory()->create();
 

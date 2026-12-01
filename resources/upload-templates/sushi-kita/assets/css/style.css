@@ -694,10 +694,31 @@ button {
     border-color: var(--color-primary);
 }
 
+.menu-intro {
+    max-width: 560px;
+    margin: 16px auto 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+.menu-intro + .menu-grid {
+    margin-top: 48px;
+}
+
+.menu-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 48px 32px;
+}
+
+.page-inner .menu-section {
+    padding-top: 56px;
 }
 
 .dish {

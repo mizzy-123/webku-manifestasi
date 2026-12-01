@@ -274,6 +274,10 @@ ZIP ditolak jika berisi `.php`, `.phtml`, `.phar`, `.sh`, `.exe`, `.bat`, `.env`
 
 Template langsung aktif dan muncul di katalog `/`. Nonaktifkan dari kartu yang sama kalau belum ingin ditampilkan. Template nonaktif tetap bisa dibuka admin.
 
+### Mengisi benefit di katalog
+
+Di kartu template pada **Kelola Template**, isi kotak **Benefit yang didapat** dengan satu benefit per baris, misalnya `Server hosting 1 tahun`, `Nama domain .com`, `SSL gratis`. Daftar ini tampil di kartu katalog di bawah harga, supaya pembeli tahu apa yang didapat dari harga tersebut. Baris kosong diabaikan, benefit yang sama hanya disimpan sekali, dan maksimal 20 benefit dengan total 2000 karakter. Kosongkan kotak lalu klik **Simpan Kategori & Harga** untuk menghapus daftar benefit.
+
 Tombol **Generate 2 Sample Templates** membuat dua contoh bawaan (satu halaman dan banyak halaman) tanpa ZIP.
 
 ## Alur setelah template tayang

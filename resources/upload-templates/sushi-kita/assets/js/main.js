@@ -112,7 +112,7 @@
         });
     }
 
-    /* Menu tabs filter + pagination (8 items per page). */
+    /* Menu tabs filter. A pager shows 8 items per page; without one, every matching dish stays visible. */
     var menuTabs = document.querySelector('#menu-tabs');
     var menuGrid = document.querySelector('#menu-grid');
     var menuPager = document.querySelector('#menu-pager');
@@ -122,7 +122,7 @@
 
     if (menuTabs && menuGrid) {
         var dishes = Array.prototype.slice.call(menuGrid.querySelectorAll('.dish'));
-        var perPage = 8;
+        var perPage = menuPager ? 8 : dishes.length;
         var currentFilter = 'semua';
         var currentPage = 1;
 

@@ -38,7 +38,7 @@
 
                 <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
                     <a href="#beranda" class="is-current"><span data-edit-id="nav-home" data-edit-type="text">Beranda</span></a>
-                    <a href="#menu"><span data-edit-id="nav-menu" data-edit-type="text">Menu Kami</span></a>
+                    <a href="menu.html"><span data-edit-id="nav-menu" data-edit-type="text">Menu Kami</span></a>
                     <a href="#restoran"><span data-edit-id="nav-resto" data-edit-type="text">Restoran</span></a>
                     <a href="#lokasi"><span data-edit-id="nav-find" data-edit-type="text">Lokasi</span></a>
                     <a href="berita.html"><span data-edit-id="nav-news" data-edit-type="text">Berita</span></a>
@@ -125,7 +125,7 @@
                             chef yang sudah belasan tahun membentuk sushi. Semua untuk satu suapan yang pas.
                         </p>
                     </div>
-                    <a class="btn btn-outline" href="#menu">
+                    <a class="btn btn-outline" href="menu.html">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
                         <span data-edit-id="hero-cta" data-edit-type="text">Lihat Menu</span>
                     </a>
@@ -183,109 +183,39 @@
             <section class="menu-section" id="menu">
                 <div class="wrap">
                     <h2 class="section-title center reveal" data-edit-id="menu-title" data-edit-type="text">Menu Kami</h2>
+                    <p class="menu-intro reveal" data-edit-id="menu-lead" data-edit-type="text">
+                        Empat hidangan yang paling sering dipesan. Daftar lengkapnya, lengkap dengan kategori, ada di halaman Menu.
+                    </p>
 
-                    <div class="menu-tabs reveal" id="menu-tabs" role="tablist" aria-label="Kategori menu" data-wp-terms="menu_item">
-                        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="semua"><span data-edit-id="tab-all" data-edit-type="text">Semua</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="andalan"><span data-edit-id="tab-signature" data-edit-type="text">Andalan</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="sushi"><span data-edit-id="tab-sushi" data-edit-type="text">Sushi</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="bowl"><span data-edit-id="tab-bowl" data-edit-type="text">Bowl</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="jam-hemat"><span data-edit-id="tab-happy" data-edit-type="text">Jam Hemat</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="penutup"><span data-edit-id="tab-dessert" data-edit-type="text">Hidangan Penutup</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="minuman"><span data-edit-id="tab-drinks" data-edit-type="text">Minuman</span></button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="tambahan"><span data-edit-id="tab-extras" data-edit-type="text">Tambahan</span></button>
-                    </div>
-
-                    <div
-                        class="menu-grid"
-                        id="menu-grid"
-                        data-wp-collection="menu_item"
-                        data-wp-label="Menu Kami"
-                        data-wp-singular="Hidangan"
-                        data-wp-taxonomy-label="Kategori Menu"
-                        data-wp-icon="dashicons-food"
-                    >
-                        <article class="dish" data-wp-item="sashimi-salmon" data-category="andalan">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-1-image" data-edit-type="image" src="assets/img/menu-sashimi.jpg" alt="Sashimi salmon dalam mangkuk putih" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-1-price" data-edit-type="text">Rp 72.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-1-name" data-edit-type="text">Sashimi Salmon</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-1-desc" data-edit-type="text">Irisan salmon segar dengan daun shiso, wasabi, dan jahe acar.</p>
+                    <div class="menu-grid">
+                        <article class="dish">
+                            <div class="dish-photo"><img data-edit-id="home-dish-1-image" data-edit-type="image" src="assets/img/menu-sashimi.jpg" alt="Sashimi salmon dalam mangkuk putih" width="640" height="640" loading="lazy" /></div>
+                            <span class="dish-price" data-edit-id="home-dish-1-price" data-edit-type="text">Rp 72.000</span>
+                            <h3 data-edit-id="home-dish-1-name" data-edit-type="text">Sashimi Salmon</h3>
+                            <p data-edit-id="home-dish-1-desc" data-edit-type="text">Irisan salmon segar dengan daun shiso, wasabi, dan jahe acar.</p>
                         </article>
-                        <article class="dish" data-wp-item="salad-wakame" data-category="tambahan">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-2-image" data-edit-type="image" src="assets/img/menu-wakame.jpg" alt="Salad rumput laut wakame dengan wijen" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-2-price" data-edit-type="text">Rp 28.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-2-name" data-edit-type="text">Salad Wakame</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-2-desc" data-edit-type="text">Rumput laut segar dengan minyak wijen dan sedikit cabai.</p>
+                        <article class="dish">
+                            <div class="dish-photo"><img data-edit-id="home-dish-2-image" data-edit-type="image" src="assets/img/hero-nigiri.jpg" alt="Nigiri salmon" width="900" height="900" loading="lazy" /></div>
+                            <span class="dish-price" data-edit-id="home-dish-2-price" data-edit-type="text">Rp 38.000</span>
+                            <h3 data-edit-id="home-dish-2-name" data-edit-type="text">Nigiri Salmon</h3>
+                            <p data-edit-id="home-dish-2-desc" data-edit-type="text">Dua potong salmon di atas nasi cuka yang dibentuk dengan tangan.</p>
                         </article>
-                        <article class="dish" data-wp-item="gyoza-ayam" data-category="jam-hemat">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-3-image" data-edit-type="image" src="assets/img/menu-gyoza.jpg" alt="Gyoza ayam panggang dengan minyak cabai" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-3-price" data-edit-type="text">Rp 32.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-3-name" data-edit-type="text">Gyoza Ayam</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-3-desc" data-edit-type="text">Pangsit ayam panggang renyah dengan minyak cabai dan daun bawang.</p>
+                        <article class="dish">
+                            <div class="dish-photo"><img data-edit-id="home-dish-3-image" data-edit-type="image" src="assets/img/hero-signature.jpg" alt="Roll salmon aburi saus mentai" width="900" height="900" loading="lazy" /></div>
+                            <span class="dish-price" data-edit-id="home-dish-3-price" data-edit-type="text">Rp 68.000</span>
+                            <h3 data-edit-id="home-dish-3-name" data-edit-type="text">Aburi Mentai Roll</h3>
+                            <p data-edit-id="home-dish-3-desc" data-edit-type="text">Roll salmon yang dibakar sekilas, saus mentai, dan tobiko.</p>
                         </article>
-                        <article class="dish" data-wp-item="edamame-garam-laut" data-category="tambahan">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-4-image" data-edit-type="image" src="assets/img/menu-edamame.jpg" alt="Edamame rebus dengan garam laut" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-4-price" data-edit-type="text">Rp 22.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-4-name" data-edit-type="text">Edamame Garam Laut</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-4-desc" data-edit-type="text">Kedelai Jepang rebus dengan taburan garam laut kasar.</p>
-                        </article>
-                        <article class="dish" data-wp-item="nigiri-salmon" data-category="sushi">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-5-image" data-edit-type="image" src="assets/img/hero-nigiri.jpg" alt="Nigiri salmon" width="900" height="900" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-5-price" data-edit-type="text">Rp 38.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-5-name" data-edit-type="text">Nigiri Salmon</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-5-desc" data-edit-type="text">Dua potong salmon di atas nasi cuka yang dibentuk dengan tangan.</p>
-                        </article>
-                        <article class="dish" data-wp-item="poke-bowl-tuna" data-category="bowl">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-6-image" data-edit-type="image" src="assets/img/menu-poke.jpg" alt="Poke bowl tuna dengan alpukat dan jagung" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-6-price" data-edit-type="text">Rp 65.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-6-name" data-edit-type="text">Poke Bowl Tuna</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-6-desc" data-edit-type="text">Tuna, alpukat, edamame, jagung, dan kol ungu di atas nasi hangat.</p>
-                        </article>
-                        <article class="dish" data-wp-item="karaage-ayam" data-category="jam-hemat">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-7-image" data-edit-type="image" src="assets/img/menu-karaage.jpg" alt="Karaage ayam dengan lemon dan mayones" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-7-price" data-edit-type="text">Rp 39.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-7-name" data-edit-type="text">Karaage Ayam</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-7-desc" data-edit-type="text">Ayam goreng ala Jepang, renyah di luar, juicy di dalam.</p>
-                        </article>
-                        <article class="dish" data-wp-item="chirashi-don" data-category="bowl">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-8-image" data-edit-type="image" src="assets/img/menu-chirashi.jpg" alt="Chirashi don dengan salmon, tuna, dan ikura" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-8-price" data-edit-type="text">Rp 89.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-8-name" data-edit-type="text">Chirashi Don</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-8-desc" data-edit-type="text">Nasi sushi bertabur salmon, tuna, ikura, dan tamagoyaki.</p>
-                        </article>
-                        <article class="dish" data-wp-item="aburi-mentai-roll" data-category="andalan">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-9-image" data-edit-type="image" src="assets/img/hero-signature.jpg" alt="Roll salmon aburi saus mentai" width="900" height="900" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-9-price" data-edit-type="text">Rp 68.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-9-name" data-edit-type="text">Aburi Mentai Roll</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-9-desc" data-edit-type="text">Roll salmon yang dibakar sekilas, saus mentai, dan tobiko.</p>
-                        </article>
-                        <article class="dish" data-wp-item="paket-maki-pelangi" data-category="sushi">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-10-image" data-edit-type="image" src="assets/img/hero-family.jpg" alt="Paket maki pelangi" width="900" height="900" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-10-price" data-edit-type="text">Rp 145.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-10-name" data-edit-type="text">Paket Maki Pelangi</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-10-desc" data-edit-type="text">24 potong maki dan uramaki aneka isi untuk berbagi.</p>
-                        </article>
-                        <article class="dish" data-wp-item="mochi-es-krim" data-category="penutup">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-11-image" data-edit-type="image" src="assets/img/menu-mochi.jpg" alt="Tiga mochi es krim warna pastel" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-11-price" data-edit-type="text">Rp 30.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-11-name" data-edit-type="text">Mochi Es Krim</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-11-desc" data-edit-type="text">Tiga rasa dalam satu mangkuk: matcha, stroberi, dan vanila.</p>
-                        </article>
-                        <article class="dish" data-wp-item="matcha-latte-dingin" data-category="minuman">
-                            <div class="dish-photo"><img data-wp-field="thumbnail" data-edit-id="dish-12-image" data-edit-type="image" src="assets/img/menu-matcha.jpg" alt="Matcha latte dingin" width="640" height="640" loading="lazy" /></div>
-                            <span class="dish-price" data-wp-field="price" data-edit-id="dish-12-price" data-edit-type="text">Rp 28.000</span>
-                            <h3 data-wp-field="title" data-edit-id="dish-12-name" data-edit-type="text">Matcha Latte Dingin</h3>
-                            <p data-wp-field="excerpt" data-edit-id="dish-12-desc" data-edit-type="text">Matcha asli Uji dengan susu segar dan es batu.</p>
+                        <article class="dish">
+                            <div class="dish-photo"><img data-edit-id="home-dish-4-image" data-edit-type="image" src="assets/img/menu-chirashi.jpg" alt="Chirashi don dengan salmon, tuna, dan ikura" width="640" height="640" loading="lazy" /></div>
+                            <span class="dish-price" data-edit-id="home-dish-4-price" data-edit-type="text">Rp 89.000</span>
+                            <h3 data-edit-id="home-dish-4-name" data-edit-type="text">Chirashi Don</h3>
+                            <p data-edit-id="home-dish-4-desc" data-edit-type="text">Nasi sushi bertabur salmon, tuna, ikura, dan tamagoyaki.</p>
                         </article>
                     </div>
 
-                    <div class="menu-pager" id="menu-pager">
-                        <button type="button" class="round-btn small" id="menu-prev" aria-label="Halaman menu sebelumnya">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-                        </button>
-                        <span class="menu-page" id="menu-page" aria-live="polite">1 / 2</span>
-                        <button type="button" class="round-btn small" id="menu-next" aria-label="Halaman menu berikutnya">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                        </button>
+                    <div class="menu-actions">
+                        <a class="btn btn-outline" data-edit-id="menu-all-link" data-edit-type="link" href="menu.html">Lihat Semua Menu</a>
                     </div>
                 </div>
             </section>
@@ -562,7 +492,7 @@
 
                 <div class="footer-col">
                     <h3 data-edit-id="footer-info-title" data-edit-type="text" data-edit-scope="global">Informasi</h3>
-                    <a class="footer-line" data-edit-id="footer-menu-link" data-edit-type="link" data-edit-scope="global" href="index.html#menu">Daftar Menu</a>
+                    <a class="footer-line" data-edit-id="footer-menu-link" data-edit-type="link" data-edit-scope="global" href="menu.html">Daftar Menu</a>
                     <a class="footer-line" data-edit-id="footer-faq-link" data-edit-type="link" data-edit-scope="global" href="index.html#faq">Info Alergen &amp; FAQ</a>
                 </div>
             </div>
